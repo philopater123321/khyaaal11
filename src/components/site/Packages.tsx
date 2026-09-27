@@ -6,7 +6,7 @@ import { catalog, type CatalogGroup } from "@/lib/site";
 import { useI18n, usePrice } from "@/lib/i18n";
 import { Reveal, SectionHeading } from "./Reveal";
 
-const groups: CatalogGroup[] = ["vip", "offers", "training", "magic", "trips", "saqqara"];
+const groups: CatalogGroup[] = ["offers", "training", "magic", "trips", "vip", "saqqara"];
 const tripOrder = ["buggy", "camel", "cart"];
 
 export function Packages() {
@@ -28,6 +28,11 @@ export function Packages() {
                 <h3 className="text-xl text-gold sm:text-2xl">{s.groups[group]}</h3>
                 <span className="h-px flex-1 bg-[linear-gradient(to_right,var(--color-gold),transparent)]" />
               </div>
+              {group === "training" ? (
+                <p className="mt-4 max-w-3xl whitespace-pre-line text-sm leading-relaxed text-muted-foreground sm:text-base">
+                  {s.trainingCopy}
+                </p>
+              ) : null}
 
               <div className="mt-8 grid gap-7 sm:grid-cols-2 lg:grid-cols-3">
                 {catalog
