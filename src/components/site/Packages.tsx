@@ -6,7 +6,8 @@ import { catalog, type CatalogGroup } from "@/lib/site";
 import { useI18n, usePrice } from "@/lib/i18n";
 import { Reveal, SectionHeading } from "./Reveal";
 
-const groups: CatalogGroup[] = ["offers", "training", "magic", "trips", "vip", "saqqara"];
+const groups: CatalogGroup[] = ["vip", "offers", "training", "magic", "trips", "saqqara"];
+const tripOrder = ["buggy", "camel", "cart"];
 
 export function Packages() {
   const { t, lang } = useI18n();
@@ -31,6 +32,7 @@ export function Packages() {
               <div className="mt-8 grid gap-7 sm:grid-cols-2 lg:grid-cols-3">
                 {catalog
                   .filter((c) => c.group === group)
+                  .sort((a, b) => group === "trips" ? tripOrder.indexOf(a.id) - tripOrder.indexOf(b.id) : 0)
                   .map((item, i) => {
                     const c = item[lang];
                     const priceLabel = item.priceMax ? `${price(item.price)} - ${price(item.priceMax)}` : price(item.price);
