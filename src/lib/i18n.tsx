@@ -66,6 +66,7 @@ const en = {
       trips: "Cart, Camel & Buggy Trips",
       saqqara: "Saqqara Horse Rides",
     },
+    trainingCopy: "Your path to riding any horse starts here. We guide you step by step until you feel confident, comfortable and able to ride safely with control. Training is available daily by prior arrangement from 6 AM to 10 PM. Private training adds 1,000 EGP to any package.",
     bookNow: "Book Now",
     was: "Was",
     waMessage: (title: string, price: string) =>
@@ -265,6 +266,7 @@ const ar: Dict = {
       trips: "رحلات الكارتة والجمال والبيتش باجي",
       saqqara: "رايدات سقارة",
     },
+    trainingCopy: "طريقك لركوب أي حصان يبدأ من هنا. هتبدأ معانا خطوة بخطوة لحد ما تبقى مرتاح وواثق في نفسك وتقدر تركب أي حصان بأمان وتحكم. التدريب متاح كل يوم بترتيب مسبق من 6 صباحًا إلى 10 مساءً. التدريب الخاص يضاف له 1000 جنيه على أي باقة.",
     bookNow: "احجز الآن",
     was: "بدلاً من",
     waMessage: (title: string, price: string) =>
