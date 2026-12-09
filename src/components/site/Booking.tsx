@@ -17,6 +17,7 @@ export function BookingForm({ initialRide = "" }: { initialRide?: string }) {
     location: "giza" as "giza" | "saqqara",
     riders: "2",
     units: "1",
+    trainingPlan: "4-sessions",
     rideType: initialRide,
     ...(catalog.find((r) => r.id === initialRide)?.branches[0] === "saqqara" ? { location: "saqqara" as const } : {}),
     experience: "",
@@ -35,8 +36,9 @@ export function BookingForm({ initialRide = "" }: { initialRide?: string }) {
     e.preventDefault();
     const selectedRide = catalog.find((ride) => ride.id === form.rideType);
     if (!selectedRide) return;
+    const selectedPlan = selectedRide.pricingOptions?.find((option) => option.id === form.trainingPlan);
     const quantity = selectedRide.unitType ? Number(form.units || 0) : Number(form.riders || 0);
-    const total = selectedRide.price * quantity;
+    const total = (selectedPlan?.price ?? selectedRide.price) * quantity;
     const directions = locations.find((location) => location.id === form.location)?.maps ?? "";
     const message = b.message({
       name: form.name,
@@ -46,7 +48,9 @@ export function BookingForm({ initialRide = "" }: { initialRide?: string }) {
       riders: form.riders,
       units: selectedRide.unitType ? form.units : "1",
       time: form.time,
-      rideType: selectedRide[lang].title,
+      rideType: selectedPlan
+        ? `${selectedRide[lang].title} · ${selectedPlan[lang]}`
+        : selectedRide[lang].title,
       total: `${total.toLocaleString(lang === "ar" ? "ar-EG" : "en-US")} ${t.currency}`,
       experience: form.experience,
       arrival: form.arrival,
@@ -60,6 +64,8 @@ export function BookingForm({ initialRide = "" }: { initialRide?: string }) {
   const label = "block text-[0.66rem] uppercase tracking-[0.22em] text-muted-foreground";
 
   const current = catalog.find((r) => r.id === form.rideType);
+  const selectedPlan = current?.pricingOptions?.find((option) => option.id === form.trainingPlan);
+  const selectedPrice = selectedPlan?.price ?? current?.price ?? 0;
   const totalQuantity = current?.unitType ? Number(form.units || 0) : Number(form.riders || 0);
   const riderMaximum = current?.capacityPerUnit
     ? current.capacityPerUnit * Number(form.units || 1)
@@ -201,7 +207,7 @@ export function BookingForm({ initialRide = "" }: { initialRide?: string }) {
                    id={`${formId}-rideType`}
                   required
                   value={form.rideType}
-                   onChange={(e) => setForm((f) => ({ ...f, rideType: e.target.value, time: "", units: "1", riders: "1" }))}
+                  onChange={(e) => setForm((f) => ({ ...f, rideType: e.target.value, time: "", units: "1", riders: e.target.value === "horse-photoshoot" ? "1" : "1", trainingPlan: "4-sessions" }))}
                   className={`mt-2 ${field}`}
                 >
                   <option value="" disabled>{b.selectRide}</option>
@@ -215,11 +221,29 @@ export function BookingForm({ initialRide = "" }: { initialRide?: string }) {
                 <input
                    id={`${formId}-total`}
                   readOnly
-                   value={form.rideType ? `${current?.priceMax ? (lang === "ar" ? "من " : "From ") : ""}${(current?.price ?? 0) * totalQuantity} ${t.currency}` : ""}
+                   value={form.rideType ? `${current?.priceMax ? (lang === "ar" ? "من " : "From ") : ""}${selectedPrice * totalQuantity} ${t.currency}` : ""}
                   className={`mt-2 ${field}`}
                 />
               </div>
             </div>
+            {current?.pricingOptions ? (
+              <div>
+                <label className={label} htmlFor={`${formId}-trainingPlan`}>{b.trainingPlan}</label>
+                <select
+                  id={`${formId}-trainingPlan`}
+                  required
+                  value={form.trainingPlan}
+                  onChange={(e) => setForm((f) => ({ ...f, trainingPlan: e.target.value }))}
+                  className={`mt-2 ${field}`}
+                >
+                  {current.pricingOptions.map((option) => (
+                    <option key={option.id} value={option.id}>
+                      {option[lang]} · {option.price.toLocaleString(lang === "ar" ? "ar-EG" : "en-US")} {t.currency}
+                    </option>
+                  ))}
+                </select>
+              </div>
+            ) : null}
              <div>
                <label className={label} htmlFor={`${formId}-arrival`}>{b.arrival}</label>
                <select id={`${formId}-arrival`} required value={form.arrival} onChange={set("arrival")} className={`mt-2 ${field}`}>

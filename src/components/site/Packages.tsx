@@ -1,12 +1,13 @@
 import { useState } from "react";
-import { MessageCircle } from "lucide-react";
+import { ExternalLink, MessageCircle } from "lucide-react";
+import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogTitle } from "@/components/ui/dialog";
 import { BookingForm } from "./Booking";
 import { catalog, type CatalogGroup } from "@/lib/site";
 import { useI18n, usePrice } from "@/lib/i18n";
 import { Reveal, SectionHeading } from "./Reveal";
 
-const groups: CatalogGroup[] = ["offers", "training", "magic", "trips", "vip", "saqqara"];
+const groups: CatalogGroup[] = ["offers", "training", "magic", "trips", "vip", "photoshoot", "saqqara"];
 const tripOrder = ["buggy", "camel", "cart"];
 
 export function Packages() {
@@ -45,12 +46,15 @@ export function Packages() {
                       <Reveal key={item.id} delay={(i % 3) * 0.1}>
                         <article className="luxe-card group flex h-full flex-col overflow-hidden">
                           <div className="relative h-56 overflow-hidden">
-                            <img
-                              src={item.image}
-                              alt={c.title}
-                              loading="lazy"
-                              className="h-full w-full object-cover transition-transform duration-[1.2s] ease-out group-hover:scale-110"
-                            />
+                            <picture className="block h-full">
+                              {item.imageHeic ? <source srcSet={item.imageHeic} type="image/heic" /> : null}
+                              <img
+                                src={item.image}
+                                alt={c.title}
+                                loading="lazy"
+                                className="h-full w-full object-cover transition-transform duration-[1.2s] ease-out group-hover:scale-110"
+                              />
+                            </picture>
                             <div className="absolute inset-0 bg-[linear-gradient(to_top,oklch(0.16_0.008_260/0.9),transparent_60%)]" />
                           </div>
 
@@ -60,14 +64,41 @@ export function Packages() {
                               {c.copy}
                             </p>
 
-                            <div className="mt-6 flex flex-wrap items-baseline gap-3">
-                              <span className="text-2xl text-gold">{priceLabel}</span>
-                              {item.oldPrice ? (
-                                <span className="text-sm text-muted-foreground line-through decoration-burgundy/80">
-                                  {price(item.oldPrice)}
-                                </span>
-                              ) : null}
-                            </div>
+                            {item.pricingOptions ? (
+                              <ul className="mt-6 divide-y divide-border border-y border-border">
+                                {item.pricingOptions.map((option) => (
+                                  <li key={option.id} className="flex flex-wrap items-center justify-between gap-2 py-3 text-sm">
+                                    <span className="text-muted-foreground">{option[lang]}</span>
+                                    <span className="flex items-baseline gap-2 whitespace-nowrap text-gold">
+                                      {price(option.price)}
+                                      {option.oldPrice ? (
+                                        <span className="text-xs text-muted-foreground line-through decoration-burgundy/80">
+                                          {price(option.oldPrice)}
+                                        </span>
+                                      ) : null}
+                                    </span>
+                                  </li>
+                                ))}
+                              </ul>
+                            ) : (
+                              <div className="mt-6 flex flex-wrap items-baseline gap-3">
+                                <span className="text-2xl text-gold">{priceLabel}</span>
+                                {item.oldPrice ? (
+                                  <span className="text-sm text-muted-foreground line-through decoration-burgundy/80">
+                                    {price(item.oldPrice)}
+                                  </span>
+                                ) : null}
+                              </div>
+                            )}
+
+                            {item.videoUrl ? (
+                              <Button asChild variant="outline" className="mt-5 w-fit rounded-none border-gold/50 text-gold">
+                                <a href={item.videoUrl} target="_blank" rel="noreferrer">
+                                  <ExternalLink />
+                                  {s.viewExample}
+                                </a>
+                              </Button>
+                            ) : null}
 
                             <button
                               type="button"

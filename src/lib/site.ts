@@ -84,16 +84,19 @@ export const gallery: { src: string; alt: string; category: Category }[] = [
   },
 ];
 
-export type CatalogGroup = "vip" | "offers" | "training" | "magic" | "trips" | "saqqara";
+export type CatalogGroup = "vip" | "offers" | "training" | "magic" | "trips" | "photoshoot" | "saqqara";
 export type Branch = "giza" | "saqqara";
 
 export type CatalogItem = {
   id: string;
   group: CatalogGroup;
   image: string;
+  imageHeic?: string;
+  videoUrl?: string;
   price: number;
   oldPrice?: number;
   priceMax?: number;
+  pricingOptions?: { id: string; price: number; oldPrice?: number; en: string; ar: string }[];
   slots?: string[];
   branches: Branch[];
   maxRiders?: number;
@@ -185,49 +188,40 @@ export const catalog: CatalogItem[] = [
     },
   },
   {
-    id: "training-4",
-    group: "training",
-    branches: ["giza"],
-    image: "/images/training-confidence.png",
-    price: 2000,
-    en: {
-      title: "Beginner Training, 4 Sessions",
-      copy: "Four monthly sessions on Egyptian horses, once weekly. Available daily by arrangement from 6 AM to 10 PM. Private training adds 1,000 EGP.",
-    },
-    ar: {
-      title: "تدريب المبتدئين، 4 حصص",
-      copy: "4 حصص شهريًا على خيول مصرية، مرة أسبوعيًا. متاح يوميًا بترتيب مسبق من 6 صباحًا إلى 10 مساءً. التدريب الخاص يضاف له 1000 جنيه.",
-    },
-  },
-  {
-    id: "training-8",
+    id: "training",
     group: "training",
     branches: ["giza"],
     image: img.training,
-    price: 2800,
-    oldPrice: 3000,
+    price: 2000,
     en: {
-      title: "Beginner Training, 8 Sessions",
-      copy: "Eight monthly sessions on Egyptian horses, twice weekly. Available daily by arrangement from 6 AM to 10 PM. Private training adds 1,000 EGP.",
+      title: "Equestrian Training",
+      copy: "Beginner lessons on Egyptian horses, with three monthly plans to choose from.",
     },
     ar: {
-      title: "تدريب المبتدئين، 8 حصص",
-      copy: "8 حصص شهريًا على خيول مصرية، مرتين أسبوعيًا. متاح يوميًا بترتيب مسبق من 6 صباحًا إلى 10 مساءً. التدريب الخاص يضاف له 1000 جنيه.",
+      title: "تدريب الفروسية",
+      copy: "تدريب للمبتدئين على خيول مصرية، مع 3 باقات شهرية تختار منها.",
     },
+    pricingOptions: [
+      { id: "4-sessions", price: 2000, en: "4 sessions monthly · once weekly", ar: "4 حصص شهريًا · مرة أسبوعيًا" },
+      { id: "8-sessions", price: 2800, oldPrice: 3000, en: "8 sessions monthly · twice weekly", ar: "8 حصص شهريًا · مرتين أسبوعيًا" },
+      { id: "12-sessions", price: 4500, en: "12 sessions monthly · three times weekly", ar: "12 حصة شهريًا · 3 مرات أسبوعيًا" },
+    ],
   },
   {
-    id: "training-12",
-    group: "training",
+    id: "horse-photoshoot",
+    group: "photoshoot",
     branches: ["giza"],
-    image: "/images/training-private.png",
-    price: 4500,
+    image: "/images/qamar-preview.jpg",
+    imageHeic: "/images/qamar.HEIC",
+    videoUrl: "https://vt.tiktok.com/ZSbkffhR5/",
+    price: 500,
     en: {
-      title: "Beginner Training, 12 Sessions",
-      copy: "Twelve monthly sessions on Egyptian horses, three times weekly. Available daily by arrangement from 6 AM to 10 PM. Private training adds 1,000 EGP.",
+      title: "Horse Photoshoot Session",
+      copy: "A relaxed session for anyone who wants photos with a horse but feels nervous about riding. Stand or walk beside the horse, with no riding required. Includes 15 photos and one video, photographed on iPhone 17 Pro Max.",
     },
     ar: {
-      title: "تدريب المبتدئين، 12 حصة",
-      copy: "12 حصة شهريًا على خيول مصرية، 3 مرات أسبوعيًا. متاح يوميًا بترتيب مسبق من 6 صباحًا إلى 10 مساءً. التدريب الخاص يضاف له 1000 جنيه.",
+      title: "سيشن تصوير مع حصان بدون ركوب",
+      copy: "لو نفسك تتصور مع حصان لكن بتخاف تركب أو مش متعود، السيشن ده معمول مخصوص ليك. هنتصور وإنت واقف أو ماشي جنب الحصان من غير ركوب. يشمل 15 صورة وفيديو في أجواء مميزة، والتصوير بـ iPhone 17 Pro Max.",
     },
   },
   {
