@@ -11,8 +11,8 @@ export function PromoPopup() {
   }, []);
   const ar = lang === "ar";
   const offers = ar
-    ? [["تدريب الفروسية", "2800 جنيه", "3000 جنيه"], ["الرايد اليومي بالإسطبل", "350 جنيه", "500 جنيه"]]
-    : [["Equestrian Training", "2,800 EGP", "3,000 EGP"], ["Daily Stable Ride", "350 EGP", "500 EGP"]];
+    ? [["تدريب الفروسية", "2800 جنيه", "3000 جنيه"], ["الرايد اليومي بالإسطبل", "350 جنيه", "400 جنيه"]]
+    : [["Equestrian Training", "2,800 EGP", "3,000 EGP"], ["Daily Stable Ride", "350 EGP", "400 EGP"]];
   return (
     <Dialog open={open} onOpenChange={setOpen}>
       <DialogContent className="max-w-md border-gold/50 bg-background text-center">

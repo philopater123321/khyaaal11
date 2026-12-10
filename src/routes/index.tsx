@@ -6,6 +6,7 @@ import { About } from "@/components/site/About";
 import { Packages } from "@/components/site/Packages";
 import { GearShop } from "@/components/site/GearShop";
 import { Locations } from "@/components/site/Locations";
+import { CommonQuestions } from "@/components/site/CommonQuestions";
 import { Gallery } from "@/components/site/Gallery";
 import { Testimonials } from "@/components/site/Testimonials";
 import { Booking } from "@/components/site/Booking";
@@ -42,6 +43,7 @@ function Index() {
       <Booking />
       <GearShop />
       <Locations />
+      <CommonQuestions />
       <Gallery />
       <Testimonials />
       <Footer />

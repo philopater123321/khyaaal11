@@ -15,7 +15,7 @@ export function BookingForm({ initialRide = "" }: { initialRide?: string }) {
     date: "",
     time: "",
     location: "giza" as "giza" | "saqqara",
-    riders: "2",
+    riders: initialRide ? "1" : "2",
     units: "1",
     trainingPlan: "4-sessions",
     rideType: initialRide,
@@ -207,7 +207,7 @@ export function BookingForm({ initialRide = "" }: { initialRide?: string }) {
                    id={`${formId}-rideType`}
                   required
                   value={form.rideType}
-                  onChange={(e) => setForm((f) => ({ ...f, rideType: e.target.value, time: "", units: "1", riders: e.target.value === "horse-photoshoot" ? "1" : "1", trainingPlan: "4-sessions" }))}
+                  onChange={(e) => setForm((f) => ({ ...f, rideType: e.target.value, time: "", units: "1", riders: "1", trainingPlan: "4-sessions" }))}
                   className={`mt-2 ${field}`}
                 >
                   <option value="" disabled>{b.selectRide}</option>

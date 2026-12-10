@@ -64,9 +64,11 @@ const en = {
       training: "Equestrian Training",
       magic: "Magic Desert Ride",
       trips: "Cart, Camel & Buggy Trips",
+      photoshoot: "Horse Photoshoot Session",
       saqqara: "Saqqara Horse Rides",
     },
     trainingCopy: "Your path to riding any horse starts here. We guide you step by step until you feel confident, comfortable and able to ride safely with control. Training is available daily by prior arrangement from 6 AM to 10 PM. Private training adds 1,000 EGP to any package.",
+    viewExample: "View sample video",
     bookNow: "Book Now",
     was: "Was",
     waMessage: (title: string, price: string) =>
@@ -100,6 +102,12 @@ const en = {
           "Wide desert spans, tranquil palm groves and extended galloping tracks for experienced riders and long escapes.",
       },
     },
+  },
+  faqSection: {
+    eyebrow: "Common Questions",
+    title: "Answers to the questions you ask most",
+    copy: "Our YouTube channel has answers to many common questions about visits, rides and booking.",
+    cta: "Visit our YouTube channel",
   },
   gallerySection: {
     eyebrow: "Gallery & Media Wall",
@@ -159,6 +167,7 @@ const en = {
     camelUnits: "Number of camels",
     rideType: "Ride type",
     selectRide: "Choose a ride",
+    trainingPlan: "Training plan",
     total: "Total price",
     experience: "Riding experience",
     experiencePlaceholder: "How many times has each person ridden? When was the last time? Is anyone afraid, or is everyone comfortable?",
@@ -202,8 +211,6 @@ Please confirm my booking and send the appropriate route for my arrival method.`
     contact: "Contact",
     booking: "Booking",
     rights: "© Khyaaal11 Equestrian Experience. All Rights Reserved.",
-    youtubeNote: "Our YouTube channel answers many common questions.",
-    youtubeCta: "Visit our YouTube channel",
   },
   whatsapp: "Chat with us on WhatsApp",
 };
@@ -264,9 +271,11 @@ const ar: Dict = {
       training: "تدريب الفروسية",
       magic: "رايد ماجيك الصحراوي",
       trips: "رحلات الكارتة والجمال والبيتش باجي",
+      photoshoot: "جلسة تصوير مع حصان",
       saqqara: "رايدات سقارة",
     },
     trainingCopy: "طريقك لركوب أي حصان يبدأ من هنا. هتبدأ معانا خطوة بخطوة لحد ما تبقى مرتاح وواثق في نفسك وتقدر تركب أي حصان بأمان وتحكم. التدريب متاح كل يوم بترتيب مسبق من 6 صباحًا إلى 10 مساءً. التدريب الخاص يضاف له 1000 جنيه على أي باقة.",
+    viewExample: "شاهد مثالًا للجلسة",
     bookNow: "احجز الآن",
     was: "بدلاً من",
     waMessage: (title: string, price: string) =>
@@ -300,6 +309,12 @@ const ar: Dict = {
           "مساحات صحراوية واسعة وبساتين نخيل هادئة ومسارات جري ممتدة للفرسان المتمرسين والرحلات الطويلة.",
       },
     },
+  },
+  faqSection: {
+    eyebrow: "الأسئلة الشائعة",
+    title: "إجابات الأسئلة الشائعة على يوتيوب",
+    copy: "على قناتنا على يوتيوب هتلاقي إجابات لأسئلة كتير عن المكان والطلعات والحجز.",
+    cta: "زور قناة اليوتيوب",
   },
   gallerySection: {
     eyebrow: "المعرض وحائط الصور",
@@ -359,6 +374,7 @@ const ar: Dict = {
     camelUnits: "عدد الجمال",
     rideType: "نوع الطلعة",
     selectRide: "اختر نوع الطلعة",
+    trainingPlan: "باقة التدريب",
     total: "إجمالي السعر",
     experience: "خبرة الركوب",
     experiencePlaceholder: "كل فرد ركب كام مرة؟ وآخر مرة إمتى؟ وفي حد بيخاف ولا كله تمام؟",
@@ -389,8 +405,6 @@ const ar: Dict = {
     contact: "تواصل معنا",
     booking: "الحجز",
     rights: "© خيال 11 لتجارب الفروسية. جميع الحقوق محفوظة.",
-    youtubeNote: "هتلاقي على قناتنا على يوتيوب إجابات لأسئلة كتير.",
-    youtubeCta: "زور قناة اليوتيوب",
   },
   whatsapp: "تحدث معنا عبر الواتساب",
 };

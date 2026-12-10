@@ -145,7 +145,7 @@ export const catalog: CatalogItem[] = [
     branches: ["giza"],
     image: img.groom,
     price: 350,
-    oldPrice: 500,
+    oldPrice: 400,
     en: {
       title: "Daily Stable Ride",
       copy: "Our everyday ride offer straight from the stable, a full riding session at a special daily price.",

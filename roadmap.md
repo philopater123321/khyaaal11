@@ -14,4 +14,4 @@
 - [ ] Add the Qamar horse-photo session in Arabic and English with the uploaded original preserved
 - [ ] Combine beginner training levels into one package with selectable session plans and live totals
 - [ ] Move the YouTube common-questions link into a clear section directly after locations
-- [ ] Apply the 350 EGP ride price after the user identifies which ride currently costs 400 EGP
+- [ ] Show the daily ride discount as 350 EGP instead of 400 EGP on the package and opening offer
