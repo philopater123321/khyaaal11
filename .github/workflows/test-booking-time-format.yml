@@ -26,7 +26,7 @@ jobs:
           const source = await Bun.file("src/components/site/Booking.tsx").text();
           const block = source.match(/function formatBookingTime[\s\S]*?\n}/)?.[0];
           assert(block, "Could not find formatBookingTime in Booking.tsx");
-          const js = block.replace('(time: string, lang: "en" | "ar")', "(time, lang)");
+          const js = new Bun.Transpiler({ loader: "ts" }).transformSync(block);
           const formatBookingTime = new Function(js + "; return formatBookingTime;")();
 
           assert.equal(formatBookingTime("23:40", "ar"), "11:40 م");
