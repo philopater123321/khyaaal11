@@ -26,6 +26,12 @@ jobs:
       - name: Regenerate lockfile from package metadata
         run: bun install --lockfile-only --force
 
+      - name: Install from regenerated lockfile
+        run: bun install --frozen-lockfile
+
+      - name: Build application
+        run: bun run build
+
       - name: Commit regenerated lockfile
         run: |
           if git diff --quiet -- bun.lock; then
