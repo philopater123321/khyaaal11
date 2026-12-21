@@ -5,7 +5,7 @@ import { useI18n } from "@/lib/i18n";
 import { Reveal } from "./Reveal";
 
 function formatBookingTime(time: string, lang: "en" | "ar"): string {
-  const match = /^(\\d{1,2}):(\\d{2})$/.exec(time.trim());
+  const match = /^([0-9]{1,2}):([0-9]{2})$/.exec(time.trim());
   if (!match) return time;
 
   const hour24 = Number(match[1]);
