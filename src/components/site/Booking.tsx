@@ -4,6 +4,22 @@ import { catalog, locations, waLink } from "@/lib/site";
 import { useI18n } from "@/lib/i18n";
 import { Reveal } from "./Reveal";
 
+function formatBookingTime(time: string, lang: "en" | "ar"): string {
+  const match = /^(\\d{1,2}):(\\d{2})$/.exec(time.trim());
+  if (!match) return time;
+
+  const hour24 = Number(match[1]);
+  const minute = Number(match[2]);
+  if (hour24 > 23 || minute > 59) return time;
+
+  const hour12 = hour24 % 12 || 12;
+  const period = lang === "ar"
+    ? hour24 >= 12 ? "م" : "ص"
+    : hour24 >= 12 ? "PM" : "AM";
+
+  return `${hour12}:${String(minute).padStart(2, "0")} ${period}`;
+}
+
 export function BookingForm({ initialRide = "" }: { initialRide?: string }) {
   const { t, lang } = useI18n();
   const b = t.booking;
@@ -47,7 +63,7 @@ export function BookingForm({ initialRide = "" }: { initialRide?: string }) {
       location: form.location === "giza" ? b.giza : b.saqqara,
       riders: form.riders,
       units: selectedRide.unitType ? form.units : "1",
-      time: form.time,
+      time: formatBookingTime(form.time, lang),
       rideType: selectedPlan
         ? `${selectedRide[lang].title} · ${selectedPlan[lang]}`
         : selectedRide[lang].title,
