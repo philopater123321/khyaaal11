@@ -26,20 +26,27 @@ jobs:
       - name: Regenerate lockfile from package metadata
         run: bun install --lockfile-only --force
 
+      - name: Verify patched dependency versions
+        run: |
+          grep -F '"@tanstack/react-start": ["@tanstack/react-start@1.168.60"' bun.lock
+          grep -F '"@tanstack/start-server-core": ["@tanstack/start-server-core@1.169.39"' bun.lock
+          grep -F '"@tanstack/react-router": ["@tanstack/react-router@1.170.41"' bun.lock
+          grep -F '"@tanstack/router-plugin": ["@tanstack/router-plugin@1.168.42"' bun.lock
+
       - name: Install from regenerated lockfile
         run: bun install --frozen-lockfile
 
-      - name: Build application
-        run: bun run build
-
       - name: Commit regenerated lockfile
         run: |
-          if git diff --quiet -- bun.lock; then
+          if ! git diff --quiet -- bun.lock; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add bun.lock
+            git commit -m "chore: regenerate Bun lockfile for patched TanStack Start"
+            git push origin HEAD:fix/tanstack-start-cve-2026-102989
+          else
             echo "bun.lock is already up to date."
-            exit 0
           fi
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add bun.lock
-          git commit -m "chore: regenerate Bun lockfile for patched TanStack Start"
-          git push origin HEAD:fix/tanstack-start-cve-2026-102989
+
+      - name: Build application
+        run: bun run build
