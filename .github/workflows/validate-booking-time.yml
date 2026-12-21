@@ -1,0 +1,25 @@
+name: Validate booking time format change
+
+on:
+  push:
+    branches:
+      - fix/booking-time-12-hour-format
+    paths:
+      - ".github/workflows/validate-booking-time.yml"
+      - "src/components/site/Booking.tsx"
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: fix/booking-time-12-hour-format
+      - uses: oven-sh/setup-bun@v2
+      - name: Install dependencies
+        run: bun install --frozen-lockfile
+      - name: Build application
+        run: bun run build
