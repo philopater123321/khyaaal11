@@ -15,3 +15,4 @@
 - [ ] Combine beginner training levels into one package with selectable session plans and live totals
 - [ ] Move the YouTube common-questions link into a clear section directly after locations
 - [ ] Show the daily ride discount as 350 EGP instead of 400 EGP on the package and opening offer
+- [ ] Update the vulnerable TanStack packages, verify compatibility and build, then commit the fix
